@@ -1,0 +1,82 @@
+spring:
+  application:
+    name: clauselens
+  datasource:
+    url: ${CLAUSELENS_DB_URL:jdbc:postgresql://localhost:5432/clauselens}
+    username: ${CLAUSELENS_DB_USER:clauselens}
+    password: ${CLAUSELENS_DB_PASSWORD:clauselens}
+    hikari:
+      maximum-pool-size: ${CLAUSELENS_DB_POOL_SIZE:10}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: none
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  servlet:
+    multipart:
+      max-file-size: ${CLAUSELENS_MAX_UPLOAD_SIZE:10MB}
+      max-request-size: ${CLAUSELENS_MAX_REQUEST_SIZE:12MB}
+  # Jackson 3 (Spring Boot 4) writes java.time values as ISO-8601 by default.
+
+server:
+  port: ${CLAUSELENS_PORT:8080}
+  shutdown: graceful
+  error:
+    include-message: never
+    include-stacktrace: never
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-details: never
+
+# Pipeline stages in execution order. This is not the scoring configuration version.
+clauselens:
+  pipeline:
+    stages: ${CLAUSELENS_PIPELINE_STAGES:EXTRACT,SEGMENT,ANALYZE}
+  nlp:
+    backend: ${CLAUSELENS_NLP_BACKEND:heuristic}
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+app:
+  storage:
+    root: ${CLAUSELENS_STORAGE_ROOT:./storage}
+  security:
+    jwt-secret: ${CLAUSELENS_JWT_SECRET:clauselens-local-development-secret-change-me-please}
+    jwt-ttl: ${CLAUSELENS_JWT_TTL:PT2H}
+    cookie-secure: ${CLAUSELENS_COOKIE_SECURE:false}
+    cors-allowed-origin: ${CLAUSELENS_CORS_ALLOWED_ORIGIN:http://localhost:3000}
+    login-max-attempts: ${CLAUSELENS_LOGIN_MAX_ATTEMPTS:8}
+    login-window: ${CLAUSELENS_LOGIN_WINDOW:PT5M}
+  processing:
+    worker-threads: ${CLAUSELENS_PROCESSING_THREADS:2}
+    queue-capacity: ${CLAUSELENS_PROCESSING_QUEUE:50}
+  limits:
+    max-file-size-bytes: ${CLAUSELENS_MAX_FILE_BYTES:10485760}
+    max-pdf-pages: ${CLAUSELENS_MAX_PDF_PAGES:300}
+    max-pasted-text-chars: ${CLAUSELENS_MAX_PASTED_TEXT_CHARS:200000}
+    docx-max-uncompressed-bytes: ${CLAUSELENS_DOCX_MAX_UNCOMPRESSED_BYTES:52428800}
+    docx-max-compression-ratio: ${CLAUSELENS_DOCX_MAX_RATIO:100}
+
+logging:
+  level:
+    root: INFO
+    com.clauselens: INFO
+    org.hibernate.SQL: WARN

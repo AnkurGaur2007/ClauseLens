@@ -1,0 +1,57 @@
+# Editable indicator lists. One phrase per line; [section] headers select the list.
+# These are indicators of linguistic difficulty, not proof of legal ambiguity.
+
+[vague]
+reasonable
+reasonably
+appropriate
+appropriately
+substantial
+substantially
+as necessary
+from time to time
+promptly
+material
+satisfactory
+adequate
+sufficient
+generally
+normally
+where possible
+if practicable
+without undue delay
+
+[unspecified]
+aforementioned
+said
+such
+the foregoing
+hereinafter
+aforesaid
+thereof
+therein
+the same
+any such
+corresponding
+
+[subordinate]
+which
+whereas
+provided that
+unless
+although
+if
+where
+whereby
+whilst
+subject to
+notwithstanding
+
+[condition]
+if
+unless
+provided
+subject to
+except
+in the event that
+on condition that

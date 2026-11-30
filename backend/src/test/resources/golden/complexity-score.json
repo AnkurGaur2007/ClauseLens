@@ -1,0 +1,20 @@
+{
+  "configVersion": "1.0.0",
+  "methodName": "rule-based-v1",
+  "score": 63.3300,
+  "category": "MODERATE",
+  "lowConfidence": false,
+  "warnings": [
+    "MULTIPLE_CONDITIONS",
+    "MANY_CROSS_REFERENCES",
+    "VAGUE_QUALIFIER",
+    "UNCLEAR_PRONOUN"
+  ],
+  "breakdown": [
+    {"indicator": "sentenceLength", "normalisedValue": 66.6700, "weight": 0.2000, "contribution": 13.3330},
+    {"indicator": "vocabulary", "normalisedValue": 66.6700, "weight": 0.2000, "contribution": 13.3330},
+    {"indicator": "legalJargon", "normalisedValue": 33.3300, "weight": 0.2000, "contribution": 6.6670},
+    {"indicator": "structural", "normalisedValue": 100.0000, "weight": 0.2500, "contribution": 25.0000},
+    {"indicator": "referenceClarity", "normalisedValue": 33.3300, "weight": 0.1500, "contribution": 5.0000}
+  ]
+}

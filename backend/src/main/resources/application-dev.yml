@@ -1,0 +1,24 @@
+# Local development profile: an embedded H2 database, so the API runs with only a JDK.
+#
+# This is the database behind `start.cmd` on machines without Docker or PostgreSQL.
+# PostgreSQL 17 through Flyway remains the deployment path; see docs/DECISIONS.md D-45.
+#
+# The data lives in backend/data/clauselens.mv.db and survives restarts. Delete that directory
+# (or the whole backend/data folder) to start from an empty database.
+spring:
+  datasource:
+    url: ${CLAUSELENS_DB_URL:jdbc:h2:file:./data/clauselens;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE}
+    username: ${CLAUSELENS_DB_USER:sa}
+    password: ${CLAUSELENS_DB_PASSWORD:}
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      # Flyway's migrations use PostgreSQL-only syntax, so the dev schema is generated from the
+      # entity mappings. `update` keeps accounts and uploads between runs.
+      ddl-auto: update
+  flyway:
+    enabled: false
+
+logging:
+  level:
+    com.clauselens: INFO

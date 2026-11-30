@@ -1,0 +1,42 @@
+# ClauseLens scoring configuration.
+# Version this file whenever weights, floors, ceilings or bands change; the version string is stored
+# on every analysis run so results stay comparable. Values are uncalibrated starting assumptions,
+# NOT empirically validated thresholds.
+version: "1.0.0"
+method: "rule-based-v1"
+bands:
+  lowMax: 35.0
+  moderateMax: 65.0
+lowConfidenceWords: 12
+topClauses: 5
+definedTermWeight: 0.25
+
+indicators:
+  sentenceLength:
+    weight: 0.20
+    floor: 15.0
+    ceiling: 45.0
+  vocabulary:
+    weight: 0.20
+    floor: 5.0
+    ceiling: 35.0
+  legalJargon:
+    weight: 0.20
+    floor: 0.0
+    ceiling: 15.0
+  structural:
+    weight: 0.25
+    floor: 0.0
+    ceiling: 60.0
+  referenceClarity:
+    weight: 0.15
+    floor: 0.0
+    ceiling: 3.0
+
+warnings:
+  longSentenceWords: 30
+  passiveVoiceCount: 2
+  multipleConditions: 1
+  crossReferences: 2
+  jargonDensity: 6.0
+  referenceHitsPerSentence: 1.5

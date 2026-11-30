@@ -1,0 +1,16 @@
+# Word/phrase replacements used by the baseline simplification. Only unambiguous substitutions are
+# applied; anything else is left alone and the provider says so rather than guessing.
+notwithstanding: despite
+hereinafter: from now on
+herein: in this agreement
+heretofore: before now
+hereof: of this agreement
+thereto: to it
+wherein: in which
+whereby: by which
+aforementioned: mentioned above
+aforesaid: mentioned above
+indemnify: cover losses
+indemnification: covering losses
+waive: give up
+waiver: giving up

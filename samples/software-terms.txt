@@ -1,0 +1,47 @@
+SAMPLE - fictional document for demonstration only
+
+SOFTWARE AS A SERVICE TERMS OF SERVICE
+
+SECTION 1 - ACCEPTANCE OF TERMS
+1.1 By accessing the Service, the Customer agrees to be bound by these terms, as amended from time to time.
+1.2 If the Customer does not accept these terms, the Customer must not use the Service.
+1.3 The Service is provided to the Customer subject to the restrictions set out in Section 5.
+
+SECTION 2 - LICENCE AND USE
+2.1 Subject to payment of the applicable fees, the Supplier grants the Customer a non-exclusive, non-transferable licence to use the Service.
+2.2 The Customer shall not:
+(a) copy, modify, or distribute the Service;
+(b) reverse engineer or decompile any part of the Service;
+(i) except to the extent permitted by applicable law;
+(c) use the Service in any manner that is unlawful or harmful.
+2.3 The Customer is responsible for all activity that occurs under its account.
+
+SECTION 3 - FEES AND PAYMENT
+3.1 Fees are payable annually in advance and are non-refundable except as expressly provided herein.
+3.2 Invoices are due within 30 days of the invoice date.
+3.3 Late payment may result in suspension of the Service and may attract interest at the rate of 4 per cent per annum above the base rate.
+
+SECTION 4 - DATA AND PRIVACY
+4.1 The Supplier shall process Customer data in accordance with the data processing addendum set out in Schedule A.
+4.2 The Supplier shall implement appropriate technical and organisational measures to protect such data.
+4.3 The Customer is responsible for obtaining any consents required for the processing of personal data.
+
+SECTION 5 - LIMITATION OF LIABILITY
+5.1 Nothing in these terms excludes liability for death or personal injury caused by negligence, or for fraud.
+5.2 Subject to paragraph (a) of this clause, the Supplier's aggregate liability shall not exceed the fees paid in the preceding 12 months.
+(a) The limitation in clause 5.2 does not apply to wilful misconduct.
+5.3 The Supplier shall not be liable for any consequential loss, loss of profit, or loss of data, however arising.
+
+SECTION 6 - TERM AND TERMINATION
+6.1 These terms commence on the date of acceptance and continue until terminated in accordance with this Section.
+6.2 Either party may terminate these terms for convenience on 30 days' written notice.
+6.3 The Supplier may terminate immediately if the Customer commits a material breach that is not remedied within 14 days.
+6.4 On termination, the Customer's right to access the Service shall cease and the Supplier shall make data available for export for 30 days.
+
+SECTION 7 - GENERAL
+7.1 These terms constitute the entire agreement between the parties and supersede all prior discussions.
+7.2 No waiver of any provision shall be effective unless in writing.
+7.3 These terms are governed by the laws of England and Wales, and the parties submit to the exclusive jurisdiction of the courts of England and Wales.
+7.4 If any provision is held invalid, the remaining provisions shall remain in full force and effect.
+
+SAMPLE FOOTER - fictional terms, not legal advice.

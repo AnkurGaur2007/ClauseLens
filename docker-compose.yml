@@ -1,0 +1,88 @@
+name: clauselens
+
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-clauselens}
+      POSTGRES_USER: ${POSTGRES_USER:-clauselens}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-clauselens}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - clauselens-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+
+  backend:
+    build:
+      context: ./backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      CLAUSELENS_DB_URL: jdbc:postgresql://db:5432/${POSTGRES_DB:-clauselens}
+      CLAUSELENS_DB_USER: ${POSTGRES_USER:-clauselens}
+      CLAUSELENS_DB_PASSWORD: ${POSTGRES_PASSWORD:-clauselens}
+      CLAUSELENS_DB_POOL_SIZE: ${CLAUSELENS_DB_POOL_SIZE:-10}
+      # Required: generate with `openssl rand -base64 48` and put it in .env.
+      CLAUSELENS_JWT_SECRET: ${CLAUSELENS_JWT_SECRET:?Set CLAUSELENS_JWT_SECRET in .env (see .env.example)}
+      CLAUSELENS_JWT_TTL: ${CLAUSELENS_JWT_TTL:-PT2H}
+      CLAUSELENS_COOKIE_SECURE: ${CLAUSELENS_COOKIE_SECURE:-false}
+      CLAUSELENS_CORS_ALLOWED_ORIGIN: ${CLAUSELENS_CORS_ALLOWED_ORIGIN:-http://localhost:3000}
+      CLAUSELENS_STORAGE_ROOT: /app/storage
+      CLAUSELENS_MAX_FILE_BYTES: ${CLAUSELENS_MAX_FILE_BYTES:-10485760}
+      CLAUSELENS_MAX_UPLOAD_SIZE: ${CLAUSELENS_MAX_UPLOAD_SIZE:-10MB}
+      CLAUSELENS_MAX_REQUEST_SIZE: ${CLAUSELENS_MAX_REQUEST_SIZE:-12MB}
+      CLAUSELENS_MAX_PDF_PAGES: ${CLAUSELENS_MAX_PDF_PAGES:-300}
+      CLAUSELENS_MAX_PASTED_TEXT_CHARS: ${CLAUSELENS_MAX_PASTED_TEXT_CHARS:-200000}
+      CLAUSELENS_DOCX_MAX_UNCOMPRESSED_BYTES: ${CLAUSELENS_DOCX_MAX_UNCOMPRESSED_BYTES:-52428800}
+      CLAUSELENS_DOCX_MAX_RATIO: ${CLAUSELENS_DOCX_MAX_RATIO:-100}
+      CLAUSELENS_PIPELINE_STAGES: ${CLAUSELENS_PIPELINE_STAGES:-EXTRACT,SEGMENT}
+      CLAUSELENS_NLP_BACKEND: ${CLAUSELENS_NLP_BACKEND:-heuristic}
+      CLAUSELENS_PROCESSING_THREADS: ${CLAUSELENS_PROCESSING_THREADS:-2}
+      CLAUSELENS_PROCESSING_QUEUE: ${CLAUSELENS_PROCESSING_QUEUE:-50}
+      CLAUSELENS_LOGIN_MAX_ATTEMPTS: ${CLAUSELENS_LOGIN_MAX_ATTEMPTS:-8}
+      CLAUSELENS_LOGIN_WINDOW: ${CLAUSELENS_LOGIN_WINDOW:-PT5M}
+    ports:
+      - "${BACKEND_PORT:-8080}:8080"
+    volumes:
+      - clauselens-files:/app/storage
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q --spider http://127.0.0.1:8080/actuator/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 40s
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_API_BASE_URL: ${NEXT_PUBLIC_API_BASE_URL:-http://localhost:8080}
+        NEXT_PUBLIC_APP_NAME: ${NEXT_PUBLIC_APP_NAME:-ClauseLens}
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    environment:
+      PORT: 3000
+      HOSTNAME: 0.0.0.0
+    ports:
+      - "${FRONTEND_PORT:-3000}:3000"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q --spider http://127.0.0.1:3000/ || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+
+volumes:
+  clauselens-db:
+  clauselens-files:

@@ -1,0 +1,41 @@
+# Environment files (never commit real secrets)
+.env
+.env.*
+!.env.example
+
+# Backend build output
+backend/target/
+*.class
+
+# Frontend build output
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+npm-debug.log*
+.eslintcache
+*.tsbuildinfo
+
+# Runtime storage (uploads)
+storage/
+backend/storage/
+data/
+
+# Local tool downloads
+.tools/
+
+# IDE and OS noise
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Logs and local test artifacts
+*.log
+*.hprof
+
+# App-local project marker
+.freebuff/
+
+# Hyperframes render cache, snapshots and revision state
+.hyperframes/
